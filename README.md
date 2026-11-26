@@ -127,6 +127,6 @@ User/
 - Checkout records the order but does not take payment and does not track stock.
 - Windows have a fixed size (1090 x 750) and do not resize well.
 - The "Dekko" title font is not installed on most PCs, so Java uses a default font instead.
-- In the built-in data, both schoolbags show the postcard measurements (18 x 12 cm, 446 g). The original code had them that way. The admin can correct them with **Edit**.
 
-All changes made in this version are listed in [changes.html](changes.html).
+
+
