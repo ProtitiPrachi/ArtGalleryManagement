@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Van Gogh Art Gallery Management (Live Demo)</title>
+<meta name="description" content="Live demo of a Java Swing Van Gogh art gallery and shop, running in the browser.">
+<script src="https://cjrtnc.leaningtech.com/5.0/loader.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #1c1c1c; color: #eaeaea; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { max-width: 1100px; margin: 0 auto; padding: 22px 16px 10px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; }
+  h1 { margin: 0; font-size: 1.5rem; color: #f5c542; }
+  header p, .bar { margin: 0; color: #b5b5b5; }
+  .bar { max-width: 1100px; margin: 0 auto 12px; padding: 0 16px; font-size: 0.9rem; color: #c8c8c8; }
+  a { color: #6fb3ff; }
+  #wrap { width: 1100px; max-width: 100%; height: 760px; margin: 0 auto; position: relative; overflow: auto;
+    border: 1px solid #333; border-radius: 8px; background: #111; }
+  #status { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: #b5b5b5; pointer-events: none; }
+  footer { max-width: 1100px; margin: 14px auto 30px; padding: 0 16px; font-size: 0.85rem; color: #9a9a9a; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Van Gogh Art Gallery Management</h1>
+  <p>Java Swing desktop app running in your browser · <a href="https://github.com/ProtitiPrachi/ArtGalleryManagement">Source on GitHub</a></p>
+</header>
+<p class="bar">
+  <b>Admin:</b> on the first visit, click ADMIN and create your own admin account.
+  <b>User:</b> USER &gt; Sign Up.
+</p>
+<div id="wrap"><div id="status">Starting Java… the first load can take 10–20 seconds.</div></div>
+<footer>
+  Your accounts and orders are saved only in this browser; clear this site's data to reset the demo.
+  Built with <a href="https://cheerpj.com/">CheerpJ</a>.
+</footer>
+<script type="module">
+  const status = document.getElementById("status");
+  // CheerpJ sees this web server under /app/, e.g. /app/<repo-name>/app.jar on GitHub Pages
+  const jar = "/app" + location.pathname.replace(/[^/]*$/, "") + "app.jar";
+  try {
+    await cheerpjInit({ version: 8 });
+    cheerpjCreateDisplay(1100, 760, document.getElementById("wrap"));
+    status.remove();
+    await cheerpjRunMain("WebLauncher", jar, jar);
+    document.getElementById("wrap").insertAdjacentHTML("beforeend",
+      '<div id="status" style="background:#1c1c1c">The app was closed. <a href="" style="margin-left:6px">Start again</a></div>');
+  } catch (e) {
+    status.textContent = "Could not start the demo: " + e;
+  }
+</script>
+</body>
+</html>

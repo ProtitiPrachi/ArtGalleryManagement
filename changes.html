@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change Log - Van Gogh Art Gallery Management</title>
+<style>
+  :root {
+    --bg: #f7f6f2; --card: #ffffff; --ink: #1f2328; --muted: #59636e; --line: #d8dee4;
+    --accent: #1f5f8b; --sec: #b42318; --bug: #9a6700; --feat: #1a7f37; --code-bg: #eff1f3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15181c; --card: #1d2126; --ink: #e6edf3; --muted: #9aa5b1; --line: #30363d;
+      --accent: #6cb6ff; --sec: #ff7b72; --bug: #e3b341; --feat: #56d364; --code-bg: #2a2f36;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 40px 20px 80px; }
+  h1 { font-size: 30px; margin: 0 0 4px; }
+  h2 { font-size: 21px; margin: 44px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 17px; margin: 0 0 6px; }
+  p { margin: 0 0 10px; }
+  .sub { color: var(--muted); margin-bottom: 24px; }
+  code { font: 13.5px/1.4 Consolas, "Cascadia Mono", Menlo, monospace; background: var(--code-bg);
+         padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 20px 0; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .stat b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--muted); font-size: 14px; }
+  .change { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+            padding: 18px 20px; margin: 12px 0; }
+  .change .head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .num { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .tag { font-size: 12px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase;
+         border: 1px solid currentColor; border-radius: 999px; padding: 0 8px; }
+  .tag.sec { color: var(--sec); } .tag.bug { color: var(--bug); } .tag.feat { color: var(--feat); }
+  dl { display: grid; grid-template-columns: 90px 1fr; gap: 4px 14px; margin: 0; }
+  dt { color: var(--muted); font-size: 14px; padding-top: 2px; }
+  dd { margin: 0; }
+  ul { margin: 4px 0 10px; padding-left: 22px; }
+  li { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line);
+          border-radius: 8px; overflow: hidden; font-size: 15px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .03em; }
+  tr:last-child td { border-bottom: 0; }
+  .warn { border-left: 4px solid var(--sec); background: var(--card); border-radius: 6px;
+          padding: 14px 18px; margin: 16px 0; }
+  .warn b { color: var(--sec); }
+  a { color: var(--accent); }
+  @media (max-width: 600px) { dl { grid-template-columns: 1fr; } dt { padding-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Change Log</h1>
+<p class="sub">Van Gogh Art Gallery Management &middot; 26 November 2026 &middot; Java 8 Swing desktop app</p>
+
+<p>This release fixes the 11 problems found in the code review and turns the admin "Add / Remove" screen into real
+create, read, update and delete (CRUD) for artworks and shop products.
+The look of every screen (colours, fonts, window size, button positions) was kept.</p>
+
+<div class="warn">
+  <b>Update (same day):</b> at the owner's request, the Ctrl+Shift+A admin shortcut from fix #1 was put back.
+  It opens the admin dashboard directly, without a password. See <a href="#c1">#1</a>.
+</div>
+
+<div class="stats">
+  <div class="stat"><b>10 + 1</b><span>problems fixed, plus #1 restored on request</span></div>
+  <div class="stat"><b>38 &rarr; 20</b><span>Java source files</span></div>
+  <div class="stat"><b>4,424 &rarr; 2,763</b><span>lines of Java</span></div>
+  <div class="stat"><b>73</b><span>automated checks, all passing</span></div>
+</div>
+
+<div class="warn">
+  <b>Action needed:</b> the old files were moved, not deleted, to <code>ArtGalleryManagement 1\removed_old_files\</code>.
+  That folder holds the old <code>data.txt</code> with a real Gmail address and a plain-text password, and old
+  <code>.class</code> files that still contain the admin-bypass shortcut and the <code>admin123</code> password.
+  Delete the folder once you no longer need it, and never share it.
+  The original project is also still in <code>ArtGalleryManagement 1.zip</code>.
+</div>
+
+<h2>Security fixes</h2>
+
+<div class="change" id="c1">
+  <div class="head"><span class="num">#1</span><h3>Admin login could be skipped with Ctrl+Shift+A</h3><span class="tag sec">Security</span><span class="tag bug">Reverted on request</span></div>
+  <dl>
+    <dt>Before</dt><dd>Ctrl+Shift+A opened the admin dashboard with no password from the start screen, the user login and the admin login. The admin login screen and a tooltip advertised it. The code was copied into all three screens.</dd>
+    <dt>First fix</dt><dd>The shortcut, its hint label and its tooltip were removed.</dd>
+    <dt>Now</dt><dd>
+      Restored at the owner's request, with the same behaviour, hint label and tooltip as before.
+      The three copies were replaced by one helper, <code>AdminLogin.registerAdminShortcut</code>.
+      The shortcut now also ends any user session, so no user's cart carries over to the admin.
+    </dd>
+    <dt>Risk</dt><dd>Anyone at the keyboard can open the admin dashboard and add, change or delete artworks and products without the admin password. To require the password again, delete the three <code>registerAdminShortcut(...)</code> calls.</dd>
+    <dt>Files</dt><dd><code>Admin/AdminLogin.java</code>, <code>LoginInterface/Login.java</code>, <code>User/UserLogin.java</code></dd>
+  </dl>
+</div>
+
+<div class="change">
+  <div class="head"><span class="num">#2</span><h3>Admin ID and password were written into the code</h3><span class="tag sec">Security</span></div>
+  <dl>
+    <dt>Before</dt><dd><code>admin</code> / <code>admin123</code> were constants in <code>AdminLogin</code>, readable from the <code>.class</code> file.</dd>
+    <dt>After</dt><dd>On first run the admin screen becomes <b>Create Admin Account</b>: the admin chooses an ID and a password (at least 6 characters, typed twice). They are stored in <code>admin.txt</code> as a salted hash. The old <code>admin123</code> no longer works.</dd>
+    <dt>Files</dt><dd><code>Admin/AdminLogin.java</code>, new <code>Admin/AdminAccount.java</code></dd>
+  </dl>
+</div>
+
+<div class="change">
+  <div class="head"><span class="num">#3</span><h3>User passwords and security answers were saved as plain text</h3><span class="tag sec">Security</span></div>
+  <dl>
+    <dt>Before</dt><dd><code>data.txt</code> held every password and security answer in readable form.</dd>
+    <dt>After</dt><dd>Both are stored as salted PBKDF2-SHA256 hashes (65,536 rounds), compared in constant time. Security answers ignore case and extra spaces. Accounts saved by the old version still work: the first successful login converts them to hashes.</dd>
+    <dt>Files</dt><dd>new <code>User/PasswordHasher.java</code>, <code>User/Account.java</code></dd>
+  </dl>
+</div>
+
+<div class="change">
+  <div class="head"><span class="num">#4</span><h3>data.txt shipped with a real email address and password</h3><span class="tag sec">Security</span></div>
+  <dl>
+    <dt>Before</dt><dd>The project folder contained four test accounts, one with a real Gmail address, all with plain-text passwords.</dd>
+    <dt>After</dt><dd><code>data.txt</code> was moved out of the project to <code>removed_old_files\</code>. The app creates a fresh one at the first sign-up. A new <code>.gitignore</code> keeps <code>data.txt</code>, <code>admin.txt</code>, <code>orders.txt</code> and other runtime data out of version control.</dd>
+    <dt>Files</dt><dd><code>data.txt</code> (moved), new <code>.gitignore</code></dd>
+  </dl>
+</div>
+
+<div class="change">
+  <div class="head"><span class="num">#5</span><h3>Going back from the gallery left the login form filled in</h3><span class="tag sec">Security</span></div>
+  <dl>
+    <dt>Before</dt><dd>After sign-in the username and password stayed in the hidden login form. <b>Back</b> showed them again, so anyone could sign straight back in.</dd>
+    <dt>After</dt><dd>The form is cleared on successful sign-in. For users the gallery button is now labelled <b>Logout</b>: it ends the session, empties the cart and closes the shop window.</dd>
+    <dt>Files</dt><dd><code>User/UserLogin.java</code>, <code>ArtGallery/ArtTem.java</code></dd>
+  </dl>
+</div>
+
+<h2>Bug fixes</h2>
+
+<div class="change">
+  <div class="head"><span class="num">#6</span><h3>One cart was shared by everyone and survived logout</h3><span class="tag bug">Bug</span></div>
+  <dl>
+    <dt>Before</dt><dd>The cart lived in static fields with no owner. The next user saw the previous user's items, and the admin could add items too.</dd>
+    <dt>After</dt><dd>The cart belongs to the logged-in user. It is emptied when that user logs out or a different user logs in. The admin is logged out of any user session, and the <b>CART</b> and <b>Add To Cart</b> buttons are hidden for the admin.</dd>
+    <dt>Files</dt><dd><code>Shop/ShopStorage.java</code>, <code>Shop/ShopFrame.java</code>, <code>Shop/ProductDetail.java</code>, <code>Admin/AdminLogin.java</code></dd>
+  </dl>
+</div>
+
+<div class="change">
+  <div class="head"><span class="num">#7</span><h3>Checkout saved nothing</h3><span class="tag bug">Bug</span></div>
+  <dl>
+    <dt>Before</dt><dd>Checkout showed "Order placed" and emptied the cart. No record was kept.</dd>
+    <dt>After</dt><dd>Each checkout appends one line to <code>orders.txt</code>: time, user, items and total. If the file cannot be written, the user is told and the cart is kept so nothing is lost.</dd>
+    <dt>Not done</dt><dd>Payment and stock counts. The app has no stock data. See README "Known limitations".</dd>
+    <dt>Files</dt><dd><code>Shop/ShopStorage.java</code></dd>
+  </dl>
+</div>
+
+<div class="change">
+  <div class="head"><span class="num">#8</span><h3>Closing any detail window quit the whole app</h3><span class="tag bug">Bug</span></div>
+  <dl>
+    <dt>Before</dt><dd>Every artwork and product page used <code>EXIT_ON_CLOSE</code>. Clicking the window's X on a product page closed everything.</dd>
+    <dt>After</dt><dd>Detail pages close only themselves and show the page that opened them again (new helper <code>GalleryStorage.returnOnClose</code>). Main screens still quit the app when closed, as before.</dd>
+    <dt>Files</dt><dd><code>ArtGallery/GalleryStorage.java</code>, <code>ArtGallery/ArtworkDetail.java</code>, <code>Shop/ProductDetail.java</code></dd>
+  </dl>
+</div>
+
+<div class="change">
+  <div class="head"><span class="num">#9</span><h3>Admin went Gallery &rarr; Shop &rarr; Back and landed on the dashboard</h3><span class="tag bug">Bug</span></div>
+  <dl>
+    <dt>Before</dt><dd>Shop windows always preferred the dashboard as their Back target.</dd>
+    <dt>After</dt><dd>The shop remembers which page opened it (<code>ShopFrame.openFrom</code>). Back from a shop opened in the gallery returns to the gallery. Back from a shop opened on the dashboard returns to the dashboard.</dd>
+    <dt>Files</dt><dd><code>Shop/ShopFrame.java</code>, <code>ArtGallery/ArtTem.java</code>, <code>Admin/AdminDashboard.java</code></dd>
+  </dl>
+</div>
+
+<div class="change">
+  <div class="head"><span class="num">#10</span><h3>Sign-up data was not checked and the security question was never used</h3><span class="tag bug">Bug</span></div>
+  <dl>
+    <dt>Before</dt><dd>Any text was accepted as email and date of birth. The security question and answer were stored but nothing read them.</dd>
+    <dt>After</dt><dd>
+      <ul>
+        <li>Email must look like <code>name@example.com</code>.</li>
+        <li>Date of birth must be a real date in <code>dd/mm/yyyy</code> (no 31/02) and in the past.</li>
+        <li>Passwords need at least 6 characters.</li>
+        <li>"Registration Successful" is only shown when the account was really saved.</li>
+        <li>New <b>Forgot Password?</b> link on the user login: enter the username, answer the security question and set a new password.</li>
+      </ul>
+    </dd>
+    <dt>Files</dt><dd><code>User/UserSignUp.java</code>, <code>User/UserLogin.java</code>, <code>User/Account.java</code></dd>
+  </dl>
+</div>
+
+<div class="change">
+  <div class="head"><span class="num">#11</span><h3>Removed items left gaps, and an empty gallery was blank</h3><span class="tag bug">Bug</span></div>
+  <dl>
+    <dt>Before</dt><dd>Each grid slot was fixed, so a hidden item left a hole. With everything hidden the page was empty with no explanation.</dd>
+    <dt>After</dt><dd>The gallery and shop grids are rebuilt from the visible items, packed with no gaps. They scroll when there are more items than fit on one screen. Empty sections show "No artworks are on display right now." or "No products in this section yet."</dd>
+    <dt>Files</dt><dd><code>ArtGallery/ArtTem.java</code>, <code>Shop/ShopFrame.java</code></dd>
+  </dl>
+</div>
+
+<h2>Admin CRUD</h2>
+
+<div class="change">
+  <div class="head"><span class="num">A1</span><h3>"Add" could not create anything, and nothing could be edited</h3><span class="tag feat">Feature</span></div>
+  <dl>
+    <dt>Before</dt><dd>
+      <ul>
+        <li>"Add" only re-showed one of the 8 built-in artworks or 17 built-in products after "Remove" had hidden it.</li>
+        <li>Names, prices and descriptions could not be changed.</li>
+        <li>The drop-downs showed class names such as <code>Frame3</code> and <code>PillowCase1</code>, so the admin could not tell items apart.</li>
+        <li>Every item was a separate copy-pasted class, so adding one meant writing Java code.</li>
+      </ul>
+    </dd>
+    <dt>After</dt><dd>
+      <ul>
+        <li>Artworks and products now live in catalog files: <code>gallery.txt</code> and <code>shop.txt</code>.</li>
+        <li>The dashboard lists items by real name, with price and a <code>[Hidden]</code> marker.</li>
+        <li>For both artworks and products it offers <b>Add New</b>, <b>Edit</b>, <b>Delete</b> (asks for confirmation) and <b>Hide / Show</b>.</li>
+        <li>Forms check their input. Pictures are picked with a file browser and copied into <code>ArtGallery/uploads/</code> or <code>Shop/uploads/</code>.</li>
+        <li>Saves go to a temporary file that is then swapped in, and the screen only changes after the save succeeded, so a failed save never loses or half-writes data.</li>
+        <li>The first time it runs, the app carries over show/hide settings from the old <code>gallery_state.txt</code> and <code>shop_state.txt</code>.</li>
+      </ul>
+    </dd>
+    <dt>Files</dt><dd>
+      <code>Admin/AdminDashboard.java</code> (rewritten), new <code>Admin/ArtworkEditor.java</code>, <code>Admin/ProductEditor.java</code>,
+      <code>Admin/ImagePicker.java</code>, <code>ArtGallery/Artwork.java</code>, <code>Shop/Product.java</code>;
+      <code>ArtGallery/GalleryStorage.java</code> and <code>Shop/ShopStorage.java</code> (catalog storage)
+    </dd>
+  </dl>
+</div>
+
+<div class="change">
+  <div class="head"><span class="num">A2</span><h3>One page class per item replaced by shared pages</h3><span class="tag feat">Refactor</span></div>
+  <dl>
+    <dt>Before</dt><dd>
+      <ul>
+        <li>8 near-identical artwork classes: <code>Frame1</code> &hellip; <code>Frame8</code>.</li>
+        <li>17 near-identical product classes, such as <code>Vase1</code>, <code>Mug</code> and <code>Watch</code>.</li>
+        <li>3 near-identical shop windows: <code>DecorFrame</code>, <code>PrintFrame</code> and <code>FashionFrame</code>.</li>
+      </ul>
+    </dd>
+    <dt>After</dt><dd>
+      <ul>
+        <li><code>ArtworkDetail</code> shows any artwork.</li>
+        <li><code>ProductDetail</code> shows any product.</li>
+        <li>One <code>ShopFrame</code> switches between Prints, Decor and Fashion.</li>
+      </ul>
+      Every title, picture, price and detail from the old classes was copied into the built-in catalog unchanged, so the
+      shop and gallery show the same content as before. The pages keep the original layout and colours.
+    </dd>
+  </dl>
+</div>
+
+<h2>Other changes</h2>
+<table>
+  <tr><th>Change</th><th>Why</th></tr>
+  <tr><td>New <code>build.bat</code> and <code>run.bat</code>; compiled output goes to <code>out\</code></td>
+      <td>The old <code>.class</code> files sat next to the source and could be stale. The build always uses <code>-encoding UTF-8</code> so the taka sign (&#2547;) displays correctly.</td></tr>
+  <tr><td>Old <code>.class</code> files moved out of the source tree</td>
+      <td>They were compiled from the old code (admin bypass included). Running <code>java Start</code> in the folder would have run them.</td></tr>
+  <tr><td>New <code>README.md</code> and <code>ADMIN_GUIDE.md</code></td>
+      <td>Setup, first run, features, data files, security notes and how to use the admin dashboard.</td></tr>
+  <tr><td>"Login Successfull" typo fixed to "Login Successful"</td><td>Message text.</td></tr>
+</table>
+
+<h2>Files</h2>
+<table>
+  <tr><th>Status</th><th>Files</th></tr>
+  <tr><td>Added</td><td>
+    <code>Admin/AdminAccount.java</code>, <code>Admin/ArtworkEditor.java</code>, <code>Admin/ProductEditor.java</code>, <code>Admin/ImagePicker.java</code>,
+    <code>ArtGallery/Artwork.java</code>, <code>ArtGallery/ArtworkDetail.java</code>,
+    <code>Shop/Product.java</code>, <code>Shop/ShopFrame.java</code>, <code>Shop/ProductDetail.java</code>,
+    <code>User/PasswordHasher.java</code>, <code>build.bat</code>, <code>run.bat</code>, <code>.gitignore</code>,
+    <code>README.md</code>, <code>ADMIN_GUIDE.md</code>, <code>changes.html</code></td></tr>
+  <tr><td>Changed</td><td>
+    <code>Admin/AdminDashboard.java</code>, <code>Admin/AdminLogin.java</code>, <code>ArtGallery/ArtTem.java</code>,
+    <code>ArtGallery/GalleryStorage.java</code>, <code>LoginInterface/Login.java</code>, <code>Shop/ShopStorage.java</code>,
+    <code>User/Account.java</code>, <code>User/UserLogin.java</code>, <code>User/UserSignUp.java</code></td></tr>
+  <tr><td>Moved to <code>removed_old_files\</code></td><td>
+    <code>ArtGallery/Frame1</code>&ndash;<code>Frame8</code>; <code>Shop/</code> <code>Coaster</code>, <code>FloralScent1</code>, <code>FloralScent2</code>,
+    <code>Mug</code>, <code>PillowCase1</code>, <code>PillowCase2</code>, <code>PostCard1</code>&ndash;<code>3</code>, <code>SchoolBag1</code>, <code>SchoolBag2</code>,
+    <code>SunGlass</code>, <code>ToteBag1</code>, <code>ToteBag2</code>, <code>Vase1</code>, <code>Vase2</code>, <code>Watch</code>,
+    <code>DecorFrame</code>, <code>PrintFrame</code>, <code>FashionFrame</code> (<code>.java</code> and <code>.class</code>);
+    <code>data.txt</code>; every other old <code>.class</code> file</td></tr>
+  <tr><td>Unchanged</td><td><code>Start.java</code> and all pictures</td></tr>
+</table>
+
+<h2>How it was tested</h2>
+<p>Compiled with JDK 8 (<code>javac -Xlint:all</code>, no warnings) and <code>build.bat</code>. Two test programs ran against a scratch copy of the project, so the project folder was never written to:</p>
+<ul>
+  <li><b>60 storage checks</b>:
+    <ul>
+      <li>Password hashing, including salting and rejecting wrong or corrupt hashes.</li>
+      <li>Sign-up, login and password reset.</li>
+      <li>Converting old plain-text accounts to hashes.</li>
+      <li>Admin setup and login, and that <code>admin123</code> no longer works.</li>
+      <li>Artwork and product create, edit, delete, hide and show.</li>
+      <li>Carrying over the old show/hide files, and reloading saved catalogs.</li>
+      <li>Who owns the cart.</li>
+      <li>Picture import, including rejecting files that are not pictures.</li>
+    </ul>
+  </li>
+  <li><b>13 screen checks</b>:
+    <ul>
+      <li>Every screen opens without errors.</li>
+      <li>Back from the shop returns to the gallery or the dashboard, whichever opened it (#9).</li>
+      <li>Closing a product window returns to the shop (#8).</li>
+      <li>The cart buttons are hidden for the admin (#6).</li>
+      <li>The user's gallery button says Logout (#5).</li>
+      <li>Ctrl+Shift+A opens the dashboard from the start screen, the user login and the admin login, and closes the screen it came from.</li>
+      <li>An empty gallery shows its message (#11).</li>
+    </ul>
+    Screenshots of each screen were checked by eye.
+  </li>
+</ul>
+<p>Not tested automatically: clicking through the Add / Edit pop-up forms, because they wait for a person to click.
+The storage code behind them is covered by the checks above.</p>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# compiled output
+out/
+*.class
+
+# data the app writes while running (accounts, admin login, orders, catalog edits, uploaded pictures)
+data.txt
+admin.txt
+orders.txt
+gallery.txt
+shop.txt
+gallery_state.txt
+shop_state.txt
+*.tmp
+ArtGallery/uploads/
+Shop/uploads/
+
+# browser demo build folder
+out-web/
